@@ -315,6 +315,9 @@ func (r *Registry) DeleteSubject(subject string) error {
 func (r *Registry) DeleteVersion(subject string, version int) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	if _, err := r.store.GetSchema(subject, version); err != nil {
+		return err
+	}
 	latest, err := r.store.LatestVersion(subject)
 	if err != nil {
 		return err
